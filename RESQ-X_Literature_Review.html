@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RESQ-X – Literature Review (34 papers)</title>
+<style>
+body{font-family:system-ui,"Segoe UI",Arial,sans-serif;margin:0;background:#f4f6f9;color:#1f2937;font-size:14px}
+header{background:#1f2937;color:#fff;padding:16px 24px} header h1{margin:0;font-size:22px} header p{margin:4px 0 0;opacity:.8}
+main{padding:16px 24px}
+.box{background:#fff;border:1px solid #e2e6ec;border-radius:8px;padding:12px 16px;margin-bottom:12px}
+.box h2{font-size:16px;margin:0 0 6px}
+.controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.controls button{border:1px solid #cbd2dc;background:#fff;border-radius:16px;padding:5px 12px;cursor:pointer;font-size:13px}
+.controls button.on{background:#b71c1c;color:#fff;border-color:#b71c1c}
+.controls input{padding:6px 10px;border:1px solid #cbd2dc;border-radius:6px;min-width:260px;font-size:14px}
+.wrap{overflow-x:auto;background:#fff;border:1px solid #e2e6ec;border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:1500px}
+th,td{border-bottom:1px solid #e9edf2;padding:8px;vertical-align:top;text-align:left}
+th{background:#f8f9fb;position:sticky;top:0;font-size:12.5px;cursor:pointer;white-space:nowrap}
+td:nth-child(2){min-width:220px} td:nth-child(7),td:nth-child(9),td:nth-child(10),td:nth-child(11){min-width:200px}
+tr:hover td{background:#fbfcfe}
+a{color:#1565c0;text-decoration:none} a:hover{text-decoration:underline}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.ppt{background:#e8f5e9;color:#2e7d32} .ext{background:#eceff1;color:#546e7a}
+.t-dispatch{background:#fde7e7;color:#b71c1c} .t-demand{background:#e3f2fd;color:#1565c0} .t-travel{background:#ede7f6;color:#5e35b1}
+.t-hospital{background:#fff3e0;color:#e65100} .t-sim{background:#e0f2f1;color:#00695c} .t-other{background:#eceff1;color:#455a64}
+.muted{color:#6b7280;font-size:12px} .warn{color:#b45309;font-size:12px}
+#count{color:#6b7280;margin-left:8px}
+@media print{.controls{display:none} table{min-width:0;font-size:10px}}
+</style></head><body>
+<header><h1>RESQ-X: Literature Review</h1>
+<p>Risk-aware, hospital-aware ambulance dispatch decision support. 34 papers (20 used in the Phase-1 presentation), 2023–2026.</p></header>
+<main>
+<div class="box"><h2>How this table was built</h2>
+Titles, authors, years, venues, DOIs and links were taken directly from arXiv, Crossref and PubMed records, not typed by hand.
+Method, data and result columns paraphrase each paper's abstract. <b>Limitation</b> and <b>Relevance to RESQ-X</b> are our own assessment.
+Results are reported only as stated in the abstract. Read the full paper before citing it in the report. arXiv entries are preprints;
+where the arXiv record says a paper was accepted at a conference, that is shown in the venue column.</div>
+<div class="box"><h2>Research gap</h2>
+Dispatch papers optimise mean response time and stop at the scene; hospital papers forecast ED crowding but do not choose ambulances;
+travel-time papers now give uncertainty intervals but do not use them in a dispatch decision. <b>In our search we did not find a paper that combines
+per-call what-if (Monte Carlo) rollouts, calibrated travel-time uncertainty, hospital congestion and a regret metric in one dispatch decision.</b>
+This is a search result, not a proof: re-check on Google Scholar, IEEE Xplore and ACM Digital Library before claiming novelty.
+Closest works: IDEAL (travel-time uncertainty in dispatch), uncertainty-aware travel time (Skåne), rollout heuristics (Guigues et al.), ambulance + ED digital twin (Tan et al.).</div>
+<div class="controls">
+<button data-f="all" class="on">All</button><button data-f="ppt">In presentation (20)</button><button data-f="dispatch">Dispatch &amp; redeployment</button><button data-f="demand">Demand &amp; response-time prediction</button><button data-f="travel">Travel-time estimation &amp; uncertainty</button><button data-f="hospital">Hospital congestion &amp; offload delay</button><button data-f="sim">Simulation, digital twins &amp; risk</button><button data-f="other">Related (human factors, policy, other)</button>
+<input id="q" type="search" placeholder="Search title, author, method, data…"><span id="count"></span>
+</div>
+<div class="wrap"><table id="t"><thead><tr>
+<th>#</th><th>Title (link)</th><th>Authors</th><th>Year</th><th>Venue</th><th>Theme</th><th>Problem &amp; method</th><th>Data</th>
+<th>Key result (from abstract)</th><th>Limitation (our view)</th><th>Relevance to RESQ-X</th><th>Metadata source</th>
+</tr></thead><tbody>
+<tr data-theme="dispatch" data-ppt="1">
+<td>1<br><span class="pill ppt">PPT [1]</span></td>
+<td><a href="https://arxiv.org/abs/2405.13205" target="_blank" rel="noopener">Multi-Agent Reinforcement Learning with Hierarchical Coordination for Emergency Responder Stationing</a></td>
+<td>Amutheezan Sivagnanam, Ava Pettet, Hunter Lee, Ayan Mukhopadhyay et al.</td>
+<td>2024</td>
+<td>arXiv preprint</td>
+<td><span class="pill t-dispatch">Dispatch &amp; redeployment</span></td>
+<td>Proactive repositioning of ambulances between waiting locations. Replaces slow online Monte Carlo tree search with hierarchical multi-agent reinforcement learning (actor-critic agents with transformers).</td>
+<td>Real EMS data from Nashville, TN and Seattle, WA</td>
+<td>Decisions computed in a fraction of the time needed by the search-based state of the art, with competitive or better response times.</td>
+<td>Repositioning only; hospital load and prediction uncertainty are not part of the decision.</td>
+<td>Strong RL baseline for ambulance placement; RESQ-X instead scores each dispatch by simulated time to hospital handover.</td>
+<td class="muted">arXiv API</td>
+</tr>
+<tr data-theme="dispatch" data-ppt="1">
+<td>2<br><span class="pill ppt">PPT [2]</span></td>
+<td><a href="https://arxiv.org/abs/2503.11848" target="_blank" rel="noopener">Optimization-Augmented Machine Learning for Vehicle Operations in Emergency Medical Services</a></td>
+<td>Maximiliane Rautenstrauß, Maximilian Schiffer</td>
+<td>2025</td>
+<td>arXiv preprint</td>
+<td><span class="pill t-dispatch">Dispatch &amp; redeployment</span></td>
+<td>Learns an online ambulance dispatching and redeployment policy with a combinatorial-optimisation-augmented machine-learning pipeline trained on solutions of the full-information problem.</td>
+<td>San Francisco 911 call data</td>
+<td>Learned policies beat online benchmarks; runtime savings of up to 87.9% versus augmentation-during-training methods.</td>
+<td>Single objective (mean response time); no hospital side, no tail-risk view.</td>
+<td>Shows learned dispatch on open SF data; RESQ-X adds hospital congestion and risk to the objective.</td>
+<td class="muted">arXiv API</td>
+</tr>
+<tr data-theme="dispatch" data-ppt="1">
+<td>3<br><span class="pill ppt">PPT [3]</span></td>
+<td><a href="https://arxiv.org/abs/2409.09158" target="_blank" rel="noopener">New Heuristics for the Operation of an Ambulance Fleet under Uncertainty</a></td>
+<td>Vincent Guigues, Anton J. Kleywegt, Victor Hugo Nascimento</td>
+<td>2024</td>
+<td>arXiv preprint</td>
+<td><span class="pill t-dispatch">Dispatch &amp; redeployment</span></td>
+<td>New ambulance-selection heuristics (best-myopic, non-myopic, greedy) and reassignment strategies, used inside a rollout that solves a two-stage stochastic program at each decision.</td>
+<td>EMS data of a large city</td>
+<td>Outperforms previously proposed dispatch heuristics; rollout gives better response times than the heuristics alone.</td>
+<td>Objective is expected response time; hospital waiting is not modelled.</td>
+<td>Closest in spirit (rollouts at each decision); RESQ-X rolls out to hospital handover and adds CVaR.</td>
+<td class="muted">arXiv API</td>
+</tr>
+<tr data-theme="dispatch" data-ppt="1">
+<td>4<br><span class="pill ppt">PPT [4]</span></td>
+<td><a href="https://doi.org/10.3389/ffutr.2025.1540502" target="_blank" rel="noopener">Dynamic penalty-based dispatching decision-making for improved emergency response in urban environments: a heuristic approach</a><br><span class="muted">doi: 10.3389/ffutr.2025.1540502</span></td>
+<td>Sevin Mohammadi, Audrey Olivier, Andrew Smyth</td>
+<td>2025</td>
+<td>Frontiers in Future Transportation, vol. 6, art. 1540502</td>
+<td><span class="pill t-dispatch">Dispatch &amp; redeployment</span></td>
+<td>Dynamic penalty-based dispatching: a supply-demand penalty over each ambulance&#x27;s reachable area discourages sending units from high-demand, low-coverage zones to low-priority calls.</td>
+<td>Simulation of Manhattan, New York, with connected-vehicle mobility data</td>
+<td>90% of simulated episodes kept high-priority mean response under 6 min, versus 75% for nearest-unit dispatch.</td>
+<td>Heuristic proof of concept; hospital side ignored.</td>
+<td>Confirms that nearest-unit dispatch is suboptimal; supports comparing RESQ-X against it.</td>
+<td class="muted">Crossref (DOI)</td>
+</tr>
+<tr data-theme="dispatch" data-ppt="1">
+<td>5<br><span class="pill ppt">PPT [5]</span></td>
+<td><a href="https://arxiv.org/abs/2605.23378" target="_blank" rel="noopener">Selective Ambulance Dispatch Under Contextual Travel-Time Uncertainty</a></td>
+<td>Zikun Lin, Daniel Zhuoyu Long, Viet Anh Nguyen</td>
+<td>2026</td>
+<td>arXiv preprint</td>
+<td><span class="pill t-dispatch">Dispatch &amp; redeployment</span></td>
+<td>IDEAL: selective dual dispatch for cardiac-arrest calls. Learns context-specific road travel times and models their uncertainty; sends a second ambulance only when the uncertain arrival gap is large.</td>
+<td>Hong Kong Fire Services Department cardiac-arrest records</td>
+<td>Better response-time vs resource trade-off than region-based and Google-based baselines.</td>
+<td>Cardiac arrest only; no hospital choice; data not public; mathematically heavy.</td>
+<td>Closest work on travel-time uncertainty in dispatch; RESQ-X uses calibrated intervals in a simpler Monte Carlo form.</td>
+<td class="muted">arXiv API</td>
+</tr>
+<tr data-theme="dispatch" data-ppt="1">
+<td>6<br><span class="pill ppt">PPT [6]</span></td>
+<td><a href="https://arxiv.org/abs/2505.23560" target="_blank" rel="noopener">Ambulance Allocation for Patient-Centered Care</a></td>
+<td>Eric G. Stratman, Justin J. Boutilier, Laura A. Albert</td>
+<td>2025</td>
+<td>arXiv preprint</td>
+<td><span class="pill t-dispatch">Dispatch &amp; redeployment</span></td>
+<td>Patient-centred EMS allocation: two-stage mixed-integer optimisation with a queueing-based availability constraint, supporting diversion of low-acuity patients away from emergency departments.</td>
+<td>US national EMS data, with ML to estimate dispatcher accuracy</td>
+<td>Up to 80% of possible diversions reached by equipping 15–25% of the fleet; adaptive dispatch gives 3.4–8.6x more diversions.</td>
+<td>Strategic fleet planning, not per-call real-time dispatch.</td>
+<td>Shows destination choice matters; RESQ-X chooses the destination hospital per call.</td>
+<td class="muted">arXiv API</td>
+</tr>
+<tr data-theme="demand" data-ppt="1">
+<td>7<br><span class="pill ppt">PPT [7]</span></td>
+<td><a href="https://doi.org/10.3390/math14030483" target="_blank" rel="noopener">Deep Spatiotemporal Forecasting and Reinforcement Optimization for Ambulance Allocation</a><br><span class="muted">doi: 10.3390/math14030483</span></td>
+<td>Yihjia Tsai, Yoshimasa Tokuyama, Jih Pin Yeh, Hwei Jen Lin</td>
+<td>2026</td>
+<td>Mathematics, vol. 14, no. 3, art. 483</td>
+<td><span class="pill t-demand">Demand &amp; response-time prediction</span></td>
+<td>Graph-based spatio-temporal demand forecasting feeding a reinforcement-learning ambulance allocator with fairness and coverage constraints.</td>
+<td>Real-world EMS datasets</td>
+<td>Better forecast accuracy, fairer resource distribution and shorter response distance than statistical and heuristic baselines.</td>
+<td>Allocation level, not individual dispatch; hospital congestion not modelled.</td>
+<td>Forecast-then-optimise pipeline, comparable to RESQ-X&#x27;s predict-then-simulate design.</td>
+<td class="muted">Crossref (DOI)</td>
+</tr>
+<tr data-theme="demand" data-ppt="1">
+<td>8<br><span class="pill ppt">PPT [8]</span></td>
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/39897906/" target="_blank" rel="noopener">A novel machine learning approach for spatiotemporal prediction of EMS events: A case study from Barranquilla, Colombia</a><br><span class="muted">doi: 10.1016/j.heliyon.2025.e41904</span></td>
+<td>Neira-Rodado D, Paz-Roa JC, Escobar JW, Ortiz-Barrios MÁ</td>
+<td>2025</td>
+<td>Heliyon, vol. 11, no. 2, art. e41904</td>
+<td><span class="pill t-demand">Demand &amp; response-time prediction</span></td>
+<td>Spatio-temporal prediction of EMS events: clustering for zones, signal-analysis and statistical features, PCA, and an XGBoost model on multivariate time series.</td>
+<td>EMS events, Barranquilla, Colombia</td>
+<td>Up to 26.9% higher accuracy than a random forest trained on time series alone.</td>
+<td>Predicts demand only; one city.</td>
+<td>Supports gradient boosting (XGBoost) for EMS prediction, as used in RESQ-X.</td>
+<td class="muted">PubMed</td>
+</tr>
+<tr data-theme="travel" data-ppt="1">
+<td>9<br><span class="pill ppt">PPT [9]</span></td>
+<td><a href="https://arxiv.org/abs/2610.31944" target="_blank" rel="noopener">Towards Trustworthy AI-Enabled Emergency Medical Dispatch: Uncertainty-Aware Ambulance Travel Time Estimation</a></td>
+<td>Muhammad Adil Abid, Johan Holmgren, Fabian Lorig, Jesper Petersson</td>
+<td>2026</td>
+<td>arXiv preprint (accepted at ICSOB 2026)</td>
+<td><span class="pill t-travel">Travel-time estimation &amp; uncertainty</span></td>
+<td>Uncertainty-aware ambulance travel-time estimation: context-adaptive prediction intervals, plus cleaning of data artefacts such as implausible speeds.</td>
+<td>Two years of ambulance trips, Skåne region, Sweden</td>
+<td>Prediction intervals with stable empirical coverage across operationally important contexts.</td>
+<td>No dispatch decision is made with the intervals; private data.</td>
+<td>Directly supports RESQ-X&#x27;s conformal 90% travel-time intervals, which RESQ-X then uses inside dispatch.</td>
+<td class="muted">arXiv API</td>
+</tr>
+<tr data-theme="travel" data-ppt="1">
+<td>10<br><span class="pill ppt">PPT [10]</span></td>
+<td><a href="https://arxiv.org/abs/2610.31968" target="_blank" rel="noopener">Beyond Heuristics and Commercial Navigation: An AI-Augmented Decision-Support for Ambulance Travel Time Estimation</a></td>
+<td>Muhammad Adil Abid, Johan Holmgren, Fabian Lorig, Jesper Petersson</td>
+<td>2026</td>
+<td>arXiv preprint (accepted at CoopIS 2026)</td>
+<td><span class="pill t-travel">Travel-time estimation &amp; uncertainty</span></td>
+<td>Machine-learning estimator of ambulance travel time, explained with SHAP and permutation importance; compared with lookup tables and commercial navigation.</td>
+<td>Historical ambulance trips, Skåne, Sweden</td>
+<td>Travel time varies strongly by hour, day and priority; commercial navigation misses emergency-specific patterns.</td>
+<td>Point predictions only; no dispatch loop.</td>
+<td>Justifies learning travel time from hour, day and severity, as RESQ-X does.</td>
+<td class="muted">arXiv API</td>
+</tr>
+<tr data-theme="travel" data-ppt="1">
+<td>11<br><span class="pill ppt">PPT [11]</span></td>
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/40128718/" target="_blank" rel="noopener">Understanding EMS response times: a machine learning-based analysis</a><br><span class="muted">doi: 10.1186/s12911-025-02975-z</span></td>
+<td>Hill P, Lederman J, Jonsson D, Bolin P et al.</td>
+<td>2025</td>
+<td>BMC Medical Informatics and Decision Making, vol. 25, no. 1, art. 143</td>
+<td><span class="pill t-travel">Travel-time estimation &amp; uncertainty</span></td>
+<td>Machine-learning (gradient boosting) analysis of what drives EMS response times, with feature engineering over call handling, travel, weather and resources.</td>
+<td>Over one million EMS missions, Stockholm, 2017–2022</td>
+<td>Weather, call priority and resource constraints are key drivers of response-time variability.</td>
+<td>Explanatory study; not a decision tool.</td>
+<td>Supports including priority and system load as model features.</td>
+<td class="muted">PubMed</td>
+</tr>
+<tr data-theme="hospital" data-ppt="1">
+<td>12<br><span class="pill ppt">PPT [12]</span></td>
+<td><a href="https://doi.org/10.3390/informatics12030095" target="_blank" rel="noopener">Deep Learning-Based Forecasting of Boarding Patient Counts to Address Emergency Department Overcrowding</a><br><span class="muted">doi: 10.3390/informatics12030095</span></td>
+<td>Orhun Vural, Bunyamin Ozaydin, James Booth, Brittany F. Lindsey et al.</td>
+<td>2025</td>
+<td>Informatics, vol. 12, no. 3, art. 95</td>
+<td><span class="pill t-hospital">Hospital congestion &amp; offload delay</span></td>
+<td>Deep-learning forecasting of emergency-department boarding counts from operational and contextual data only (no patient-level data).</td>
+<td>Hourly ED tracking, inpatient census, weather, holidays and events, one US hospital</td>
+<td>Best model (TSTPlus) reached MAE 4.30 and R² 0.79 six hours ahead.</td>
+<td>Single hospital; predicts ED state, not ambulance offload wait.</td>
+<td>Shows ED load is predictable; RESQ-X models it with a queue at decision time.</td>
+<td class="muted">Crossref (DOI)</td>
+</tr>
+<tr data-theme="hospital" data-ppt="1">
+<td>13<br><span class="pill ppt">PPT [13]</span></td>
+<td><a href="https://doi.org/10.1038/s44401-025-00054-z" target="_blank" rel="noopener">Prospective comparison of econometric, machine learning, and foundation models for forecasting emergency department boarding patients</a><br><span class="muted">doi: 10.1038/s44401-025-00054-z</span></td>
+<td>Lily Poursoltan, Jie Cao, Brian Clay, Beth Trimble et al.</td>
+<td>2025</td>
+<td>npj Health Systems, vol. 2, no. 1, art. 49</td>
+<td><span class="pill t-hospital">Hospital congestion &amp; offload delay</span></td>
+<td>Prospective comparison of econometric (VAR), machine-learning (XGBoost) and foundation-model (TimesFM) forecasts of ED boarding 1–4 days ahead.</td>
+<td>Two UC San Diego Health emergency departments, 2022–2024</td>
+<td>VAR+XGBoost hybrid had the lowest error; VAR was deployed in the hospital&#x27;s Mission Control.</td>
+<td>Daily horizon, too coarse for minute-level dispatch.</td>
+<td>Evidence that hospital-load forecasts are used in practice.</td>
+<td class="muted">Crossref (DOI)</td>
+</tr>
+<tr data-theme="hospital" data-ppt="1">
+<td>14<br><span class="pill ppt">PPT [14]</span></td>
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/42310553/" target="_blank" rel="noopener">Crowding in real-time: an artificial intelligence-based model to manage crowding in the emergency department (CRAMMED Study)</a><br><span class="muted">doi: 10.1186/s12873-026-01647-z</span></td>
+<td>Schippers EE, Willemsen SP, Collée LAM, Koenraadt KLM et al.</td>
+<td>2026</td>
+<td>BMC Emergency Medicine, vol. 26, no. 1</td>
+<td><span class="pill t-hospital">Hospital congestion &amp; offload delay</span></td>
+<td>Real-time LSTM model predicting ED crowding one hour ahead, using ambulance-diversion status as the reference, compared with the NEDOCS score.</td>
+<td>Single-centre electronic health records and workforce data</td>
+<td>AUC 0.84 (95% CI 0.81–0.86) for one-hour-ahead crowding.</td>
+<td>Single centre, retrospective; prediction only.</td>
+<td>Links ED crowding to ambulance diversion, the situation RESQ-X&#x27;s hospital-aware choice addresses.</td>
+<td class="muted">PubMed</td>
+</tr>
+<tr data-theme="hospital" data-ppt="1">
+<td>15<br><span class="pill ppt">PPT [15]</span></td>
+<td><a href="https://doi.org/10.3390/app16042074" target="_blank" rel="noopener">An Empirical Analysis of the Effect of Ambulance Offload Delay on the Efficiency of the Ambulance System</a><br><span class="muted">doi: 10.3390/app16042074</span></td>
+<td>Mengyu Li, Xiang Zhong, Judah Goldstein, Jan L. Jensen et al.</td>
+<td>2026</td>
+<td>Applied Sciences, vol. 16, no. 4, art. 2074</td>
+<td><span class="pill t-hospital">Hospital congestion &amp; offload delay</span></td>
+<td>Empirical analysis of how ambulance offload delay (patients waiting to be handed over at congested EDs) affects ambulance-system efficiency.</td>
+<td>12 months of provincial EMS and patient-care records, Nova Scotia, Canada</td>
+<td>Offload delay lengthens turnaround, total call and response times and reduces availability, also in neighbouring regions.</td>
+<td>Descriptive; no decision method.</td>
+<td>Key motivation: hospital congestion harms the whole ambulance system, so dispatch should consider it.</td>
+<td class="muted">Crossref (DOI)</td>
+</tr>
+<tr data-theme="hospital" data-ppt="1">
+<td>16<br><span class="pill ppt">PPT [16]</span></td>
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/42269317/" target="_blank" rel="noopener">The impact of an ambulance destination policy change on emergency department care metrics in New York City</a><br><span class="muted">doi: 10.1016/j.ajem.2026.05.042</span></td>
+<td>Youssef E, Benabbas R, Sweeny A, Kalantari H et al.</td>
+<td>2026</td>
+<td>The American Journal of Emergency Medicine, vol. 108, pp. 51-59</td>
+<td><span class="pill t-hospital">Hospital congestion &amp; offload delay</span></td>
+<td>Evaluates FDNY&#x27;s March 2025 policy of sending patients to the computer-assigned (usually nearest) hospital instead of patient choice.</td>
+<td>943,658 ED visits across NYC Health + Hospitals, 2024 vs 2025</td>
+<td>Time-to-clinician fell 16.4% (15 to 12 min); ED length of stay fell 1%.</td>
+<td>Policy evaluation of a nearest-hospital rule, not an optimisation method.</td>
+<td>Real-world evidence that destination rules change ED outcomes; RESQ-X tests a load-aware rule.</td>
+<td class="muted">PubMed</td>
+</tr>
+<tr data-theme="hospital" data-ppt="1">
+<td>17<br><span class="pill ppt">PPT [17]</span></td>
+<td><a href="https://arxiv.org/abs/2401.17316" target="_blank" rel="noopener">A Queueing Model for the Ambulance Ramping Problem with an Offload Zone</a></td>
+<td>Josef Zuk, David Kirszenblat</td>
+<td>2024</td>
+<td>arXiv preprint</td>
+<td><span class="pill t-hospital">Hospital congestion &amp; offload delay</span></td>
+<td>Multi-server, multi-class priority queueing model of the ambulance–ED interface with an offload zone, solved analytically and by discrete-event simulation.</td>
+<td>Prototype model (synthetic)</td>
+<td>Closed-form approximation of the offload-delay rate that matches the exact result.</td>
+<td>Steady-state analysis; no dispatch decisions.</td>
+<td>Supports RESQ-X&#x27;s queueing model of hospital offload wait.</td>
+<td class="muted">arXiv API</td>
+</tr>
+<tr data-theme="sim" data-ppt="1">
+<td>18<br><span class="pill ppt">PPT [18]</span></td>
+<td><a href="https://arxiv.org/abs/2604.24394" target="_blank" rel="noopener">A Realistic Discrete Event Simulation model for Ambulance Location and Deployment within a regional Emergency Medical Service</a></td>
+<td>Alberto De Santis, Stefania Iannazzo, Fabio Ingravalle, Stefano Lucidi et al.</td>
+<td>2026</td>
+<td>arXiv preprint</td>
+<td><span class="pill t-sim">Simulation, digital twins &amp; risk</span></td>
+<td>General discrete-event simulation model of a regional ambulance system, integrating data from several sources, for location and deployment scenarios.</td>
+<td>ARES 118 case study, Lazio region, Italy</td>
+<td>Model reproduces system operation accurately and supports scenario analysis for managers.</td>
+<td>No machine learning; hospital load does not feed back into dispatch.</td>
+<td>Validates discrete-event simulation (as in RESQ-X&#x27;s SimPy simulator) as an evaluation tool.</td>
+<td class="muted">arXiv API</td>
+</tr>
+<tr data-theme="sim" data-ppt="1">
+<td>19<br><span class="pill ppt">PPT [19]</span></td>
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/42460593/" target="_blank" rel="noopener">Digital Twins for Decision Making: Combining Ambulance and ED Facility Resources</a><br><span class="muted">doi: 10.3233/SHTI260965</span></td>
+<td>Tan D, Cespedes M, Hassanzadeh H, Riahi V et al.</td>
+<td>2026</td>
+<td>Studies in Health Technology and Informatics, vol. 339, pp. 58-63</td>
+<td><span class="pill t-sim">Simulation, digital twins &amp; risk</span></td>
+<td>Digital twin based on discrete-event simulation of ED walk-ins and ambulance arrivals, patient off-stretcher time and bay occupancy over 24 hours.</td>
+<td>19,570 ambulance records and a 250-bed hospital, 2021–2022</td>
+<td>Shows treatment-space depletion and recovery; in some capacity scenarios recovery failed within 24 hours.</td>
+<td>Single hospital; no dispatch decisions.</td>
+<td>Closest ambulance + ED simulation; RESQ-X connects such hospital load to dispatch.</td>
+<td class="muted">PubMed</td>
+</tr>
+<tr data-theme="sim" data-ppt="1">
+<td>20<br><span class="pill ppt">PPT [20]</span></td>
+<td><a href="https://doi.org/10.3390/logistics10020044" target="_blank" rel="noopener">Emergency Medical Logistics of Helicopter Air Ambulance Response-Time Reliability: A Monte Carlo Simulation</a><br><span class="muted">doi: 10.3390/logistics10020044</span></td>
+<td>James Cline, Dothang Truong</td>
+<td>2026</td>
+<td>Logistics, vol. 10, no. 2, art. 44</td>
+<td><span class="pill t-sim">Simulation, digital twins &amp; risk</span></td>
+<td>Monte Carlo simulation of the helicopter air-ambulance mission chain under weather, airspace and readiness uncertainty, reporting mean and tail response times.</td>
+<td>Simulated scenarios (urban and rural, day and night)</td>
+<td>Airborne standby cut the probability of exceeding 45 min by over 90% in urban night scenarios.</td>
+<td>Air ambulance and policy level, not per-call ground dispatch.</td>
+<td>Supports Monte Carlo tail-risk evaluation, the basis of RESQ-X&#x27;s CVaR score.</td>
+<td class="muted">Crossref (DOI)</td>
+</tr>
+<tr data-theme="dispatch" data-ppt="0">
+<td>21<br><span class="pill ext">extended</span></td>
+<td><a href="https://arxiv.org/abs/2307.07508" target="_blank" rel="noopener">Deep reinforcement learning for the dynamic vehicle dispatching problem: An event-based approach</a></td>
+<td>Edyvalberty Alenquer Cordeiro, Anselmo Ramalho Pitombeira-Neto</td>
+<td>2023</td>
+<td>arXiv preprint</td>
+<td><span class="pill t-dispatch">Dispatch &amp; redeployment</span></td>
+<td>Semi-Markov decision process with event-based discrete simulation and double deep Q-learning for dynamic vehicle dispatching.</td>
+<td>New York City data</td>
+<td>Up to 50% lower average waiting time than heuristic policies.</td>
+<td>Generic dispatching; July 2023, outside the last-3-years window.</td>
+<td>Background only.</td>
+<td class="muted">arXiv API</td>
+</tr>
+<tr data-theme="demand" data-ppt="0">
+<td>22<br><span class="pill ext">extended</span></td>
+<td><a href="https://arxiv.org/abs/2306.04994" target="_blank" rel="noopener">Ambulance Demand Prediction via Convolutional Neural Networks</a></td>
+<td>Maximiliane Rautenstrauß, Maximilian Schiffer</td>
+<td>2023</td>
+<td>arXiv preprint</td>
+<td><span class="pill t-demand">Demand &amp; response-time prediction</span></td>
+<td>CNN that turns time series into heatmaps to predict ambulance demand, with external features and Bayesian hyper-parameter optimisation.</td>
+<td>Seattle 911 data</td>
+<td>Outperforms existing methods and industry practice by more than 9%.</td>
+<td>June 2023, outside the last-3-years window.</td>
+<td>Background only.</td>
+<td class="muted">arXiv API</td>
+</tr>
+<tr data-theme="demand" data-ppt="0">
+<td>23<br><span class="pill ext">extended</span></td>
+<td><a href="https://doi.org/10.1186/s12911-024-02788-6" target="_blank" rel="noopener">Enhanced forecasting of emergency department patient arrivals using feature engineering approach and machine learning</a><br><span class="muted">doi: 10.1186/s12911-024-02788-6</span></td>
+<td>Bruno Matos Porto, Flavio Sanson Fogliatto</td>
+<td>2024</td>
+<td>BMC Medical Informatics and Decision Making, vol. 24, no. 1, art. 377</td>
+<td><span class="pill t-demand">Demand &amp; response-time prediction</span></td>
+<td>ED patient-arrival forecasting with feature engineering and machine learning (abstract not retrieved; details from search snippet: six algorithms, 7- and 45-day horizons).</td>
+<td>ED data</td>
+<td>Not verified from abstract.<br><span class="warn">Abstract not retrieved: check full text before citing.</span></td>
+<td>Long horizons.</td>
+<td>Background only. Read full text before citing.</td>
+<td class="muted">Crossref (DOI)</td>
+</tr>
+<tr data-theme="demand" data-ppt="0">
+<td>24<br><span class="pill ext">extended</span></td>
+<td><a href="https://doi.org/10.3390/app15137156" target="_blank" rel="noopener">Cyber-Secure IoT and Machine Learning Framework for Optimal Emergency Ambulance Allocation</a><br><span class="muted">doi: 10.3390/app15137156</span></td>
+<td>Jonghyuk Kim, Sewoong Hwang</td>
+<td>2025</td>
+<td>Applied Sciences, vol. 15, no. 13, art. 7156</td>
+<td><span class="pill t-demand">Demand &amp; response-time prediction</span></td>
+<td>Cyber-secure IoT + ML framework predicting region-level ambulance allocation and response times (random forest, XGBoost, LightGBM).</td>
+<td>229 EMS centres, South Korea (2,061 centre-month observations)</td>
+<td>Random forest best (RMSE 0.224).</td>
+<td>Monthly regional level, not dispatch.</td>
+<td>Background on ML for EMS planning.</td>
+<td class="muted">Crossref (DOI)</td>
+</tr>
+<tr data-theme="travel" data-ppt="0">
+<td>25<br><span class="pill ext">extended</span></td>
+<td><a href="https://arxiv.org/abs/2412.04369" target="_blank" rel="noopener">Intersection-Aware Assessment of EMS Accessibility in NYC: A Data-Driven Approach</a></td>
+<td>Haoran Su, Joseph Y. J. Chow</td>
+<td>2024</td>
+<td>arXiv preprint</td>
+<td><span class="pill t-travel">Travel-time estimation &amp; uncertainty</span></td>
+<td>Intersection-aware EMS accessibility model for New York City; explores multi-agent RL traffic-signal control (EMVLight).</td>
+<td>NYC road network, intersections and demographics</td>
+<td>Signal control could cut intersection delay by 50% and reach 95% of residents within 4 min.</td>
+<td>Planning/simulation claim; no dispatch.</td>
+<td>Context on NYC EMS travel, the data source of RESQ-X&#x27;s model.</td>
+<td class="muted">arXiv API</td>
+</tr>
+<tr data-theme="travel" data-ppt="0">
+<td>26<br><span class="pill ext">extended</span></td>
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/40274919/" target="_blank" rel="noopener">Ambulance route optimization in a mobile ambulance dispatch system using deep neural network (DNN)</a><br><span class="muted">doi: 10.1038/s41598-025-95048-0</span></td>
+<td>Selvan C, Anwar BH, Naveen S, Bhanu ST</td>
+<td>2025</td>
+<td>Scientific Reports, vol. 15, no. 1, art. 14232</td>
+<td><span class="pill t-travel">Travel-time estimation &amp; uncertainty</span></td>
+<td>Decision trees for demand, SVM for allocation and a CNN for route adjustment in a mobile dispatch system.</td>
+<td>Not stated in abstract</td>
+<td>Reports 99.15% route-optimisation accuracy.</td>
+<td>How &#x27;accuracy&#x27; is defined for routing is unclear; treat with caution.</td>
+<td>Background only.</td>
+<td class="muted">PubMed</td>
+</tr>
+<tr data-theme="hospital" data-ppt="0">
+<td>27<br><span class="pill ext">extended</span></td>
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/40961493/" target="_blank" rel="noopener">An Artificial Intelligence-Based Framework for Predicting Emergency Department Overcrowding: Development and Evaluation Study</a><br><span class="muted">doi: 10.2196/73960</span></td>
+<td>Vural O, Ozaydin B, Aram KY, Booth J et al.</td>
+<td>2025</td>
+<td>JMIR Medical Informatics, vol. 13, art. e73960</td>
+<td><span class="pill t-hospital">Hospital congestion &amp; offload delay</span></td>
+<td>Machine-learning prediction of ED waiting-room occupancy 6 hours ahead and for the next 24 hours.</td>
+<td>ED of a partner hospital, south-eastern USA</td>
+<td>See paper (abstract reports model comparison across 11 algorithms).</td>
+<td>Single site.</td>
+<td>Hospital-load forecasting background.</td>
+<td class="muted">PubMed</td>
+</tr>
+<tr data-theme="hospital" data-ppt="0">
+<td>28<br><span class="pill ext">extended</span></td>
+<td><a href="https://arxiv.org/abs/2605.18839" target="_blank" rel="noopener">An Integrated Forecasting Prototype for Emergency Department Boarding Time to Support Proactive Operational Decision Making</a></td>
+<td>Orhun Vural, Abdulaziz Ahmed, Ferhat Zengul, James Booth et al.</td>
+<td>2026</td>
+<td>arXiv preprint</td>
+<td><span class="pill t-hospital">Hospital congestion &amp; offload delay</span></td>
+<td>Multi-horizon (6–24 h) deep-learning forecasting of ED boarding time with an MLOps web prototype.</td>
+<td>One US university-affiliated urban hospital</td>
+<td>DLinear and NLinear models performed best across horizons.</td>
+<td>Single site.</td>
+<td>Hospital-load forecasting background.</td>
+<td class="muted">arXiv API</td>
+</tr>
+<tr data-theme="sim" data-ppt="0">
+<td>29<br><span class="pill ext">extended</span></td>
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/39741218/" target="_blank" rel="noopener">A simulation based digital twin approach to assessing the organization of response to emergency calls</a><br><span class="muted">doi: 10.1038/s41746-024-01392-2</span></td>
+<td>Penverne Y, Martinez C, Cellier N, Pehlivan C et al.</td>
+<td>2024</td>
+<td>npj Digital Medicine, vol. 7, no. 1, art. 385</td>
+<td><span class="pill t-sim">Simulation, digital twins &amp; risk</span></td>
+<td>Simulation-based digital twin of emergency medical communication centres comparing organisational scenarios.</td>
+<td>French EMCC operations</td>
+<td>Decompartmentalisation improved 30-second service quality by 17–21%.</td>
+<td>Call-centre scope.</td>
+<td>Digital-twin evaluation precedent.</td>
+<td class="muted">PubMed</td>
+</tr>
+<tr data-theme="sim" data-ppt="0">
+<td>30<br><span class="pill ext">extended</span></td>
+<td><a href="https://doi.org/10.1504/IJEM.2024.143325" target="_blank" rel="noopener">An agent-based simulation study on the effect of ambulance dispatch policies on patient mortality in hospital systems: a disaster response test case</a><br><span class="muted">doi: 10.1504/IJEM.2024.143325</span></td>
+<td>Nimisingha Jacob Amakama, Gilles Dusserre, Axelle Cadiere, R. Wade Schuette et al.</td>
+<td>2024</td>
+<td>International Journal of Emergency Management, vol. 19, no. 1, pp. 25-50</td>
+<td><span class="pill t-sim">Simulation, digital twins &amp; risk</span></td>
+<td>Agent-based simulation of ambulance dispatch policies and patient mortality in a disaster scenario with a mobile field hospital (abstract not retrieved; from search snippet).</td>
+<td>Simulated</td>
+<td>Not verified from abstract.<br><span class="warn">Abstract not retrieved: check full text before citing.</span></td>
+<td>Disaster scenario.</td>
+<td>Background only. Read full text before citing.</td>
+<td class="muted">Crossref (DOI)</td>
+</tr>
+<tr data-theme="sim" data-ppt="0">
+<td>31<br><span class="pill ext">extended</span></td>
+<td><a href="https://doi.org/10.3390/sym18030534" target="_blank" rel="noopener">Managing Demand and Travel Time Uncertainties in Pandemic Emergencies: A Risk-Averse Multi-Objective Location- Routing Model</a><br><span class="muted">doi: 10.3390/sym18030534</span></td>
+<td>Fenggang Li, Xiaodong Sun, Bangxing Xue, Jing Zhang et al.</td>
+<td>2026</td>
+<td>Symmetry, vol. 18, no. 3, art. 534</td>
+<td><span class="pill t-sim">Simulation, digital twins &amp; risk</span></td>
+<td>Risk-averse multi-objective location-routing for pandemic relief with demand and travel-time uncertainty; CVaR for tail risk and a regret-based risk mechanism; RL-enhanced NSGA-III.</td>
+<td>Case studies</td>
+<td>Better convergence and Pareto quality than traditional evolutionary algorithms.</td>
+<td>Relief logistics, not ambulance dispatch.</td>
+<td>Methodological precedent for CVaR + regret, both used in RESQ-X.</td>
+<td class="muted">Crossref (DOI)</td>
+</tr>
+<tr data-theme="other" data-ppt="0">
+<td>32<br><span class="pill ext">extended</span></td>
+<td><a href="https://arxiv.org/abs/2510.21228" target="_blank" rel="noopener">DispatchMAS: Fusing taxonomy and artificial intelligence agents for emergency medical services</a></td>
+<td>Xiang Li, Huizi Yu, Wenkong Wang, Yiran Wu et al.</td>
+<td>2025</td>
+<td>arXiv preprint</td>
+<td><span class="pill t-other">Related (human factors, policy, other)</span></td>
+<td>DispatchMAS: LLM multi-agent simulation of emergency medical dispatch calls grounded in a clinical taxonomy.</td>
+<td>MIMIC-III-based taxonomy, 100 simulated cases rated by physicians</td>
+<td>Physicians rated dispatch effectiveness and guidance highly (e.g. 94% correct agent contact).</td>
+<td>Call-taking side, not resource allocation.</td>
+<td>Related AI-for-dispatch work.</td>
+<td class="muted">arXiv API</td>
+</tr>
+<tr data-theme="other" data-ppt="0">
+<td>33<br><span class="pill ext">extended</span></td>
+<td><a href="https://doi.org/10.1186/s13049-026-01658-6" target="_blank" rel="noopener">Impact of Helicopter Emergency Medical Services on endovascular thrombectomy delays, clinical outcomes, and societal costs in large vessel occlusion stroke: a retrospective registry based counterfactual simulation study</a><br><span class="muted">doi: 10.1186/s13049-026-01658-6</span></td>
+<td>Axel Ackermann, Sami Curtze, Paulus Torkki, Jukka Pappinen</td>
+<td>2026</td>
+<td>Scandinavian Journal of Trauma, Resuscitation and Emergency Medicine, vol. 34, no. 1, art. 162</td>
+<td><span class="pill t-other">Related (human factors, policy, other)</span></td>
+<td>Retrospective study with spatial simulations of helicopter vs ground transport for thrombectomy-treated stroke patients.</td>
+<td>617 patients, simulations on 159</td>
+<td>HEMS benefit depends strongly on on-scene time.</td>
+<td>Stroke transport, air ambulance.</td>
+<td>Shows time-to-treatment depends on the whole chain, not only response.</td>
+<td class="muted">Crossref (DOI)</td>
+</tr>
+<tr data-theme="other" data-ppt="0">
+<td>34<br><span class="pill ext">extended</span></td>
+<td><a href="https://arxiv.org/abs/2609.07705" target="_blank" rel="noopener">Situated Action in Pre-Hospital Critical Care Dispatch: Identifying where and how Algorithmic Assistance might be useful in the daily work of specialist Emergency Medical Dispatchers</a></td>
+<td>Ben Wilson, Matt Roach, Greg Browning, Chris Connor et al.</td>
+<td>2026</td>
+<td>arXiv preprint</td>
+<td><span class="pill t-other">Related (human factors, policy, other)</span></td>
+<td>Ethnographic study of pre-hospital critical-care dispatch to find where algorithmic support could help.</td>
+<td>Observation at a dispatch hub</td>
+<td>Identifies three decision steps; the first is the best candidate for AI support.</td>
+<td>Qualitative.</td>
+<td>Supports RESQ-X as decision support with explanations, a human decides.</td>
+<td class="muted">arXiv API</td>
+</tr>
+</tbody></table></div>
+<p class="muted">Generated from verified metadata. Click a column header to sort. Works offline; links need internet.</p>
+</main>
+<script>
+const rows=[...document.querySelectorAll('#t tbody tr')];let f='all';
+const q=document.getElementById('q'),count=document.getElementById('count');
+function apply(){const s=q.value.trim().toLowerCase();let n=0;
+ rows.forEach(r=>{const ok=(f==='all'||(f==='ppt'?r.dataset.ppt==='1':r.dataset.theme===f))&&(!s||r.textContent.toLowerCase().includes(s));
+ r.style.display=ok?'':'none';if(ok)n++;});count.textContent=n+' of '+rows.length+' papers';}
+document.querySelectorAll('.controls button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.controls button').forEach(x=>x.classList.remove('on'));b.classList.add('on');f=b.dataset.f;apply();});
+q.oninput=apply;
+document.querySelectorAll('th').forEach((th,i)=>{let asc=true;th.onclick=()=>{const tb=document.querySelector('#t tbody');
+ [...tb.rows].sort((a,b)=>{const x=a.cells[i].innerText,y=b.cells[i].innerText;const nx=parseFloat(x),ny=parseFloat(y);
+ const c=(!isNaN(nx)&&!isNaN(ny))?nx-ny:x.localeCompare(y);return asc?c:-c;}).forEach(r=>tb.appendChild(r));asc=!asc;};});
+apply();
+</script></body></html>

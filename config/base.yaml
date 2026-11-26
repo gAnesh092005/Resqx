@@ -1,0 +1,113 @@
+# RESQ-X base configuration (Stage 1).
+# Every value marked "assumption" is our own choice, not measured data.
+# Scenario files (scenarios.yaml) override parts of this file.
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  results_dir: results
+
+nyc_ems:
+  # Socrata dataset id for "EMS Incident Dispatch Data" (FDNY), data.cityofnewyork.us
+  dataset_id: 76xm-jjuj
+  base_url: https://data.cityofnewyork.us/resource
+  # Bounded download for Stage 1. Stage 2 (model training) may extend this to a full year.
+  start: "2026-07-01T00:00:00"
+  end: "2026-09-30T23:59:59"
+  page_size: 100000
+  max_rows: 600000
+  # Cleaning limits (assumption, tune after looking at the histogram)
+  min_travel_s: 30
+  max_travel_s: 3600
+
+map:
+  # Study area: central Bengaluru (around MG Road / Shivajinagar). Assumption.
+  center_lat: 12.9716
+  center_lon: 77.5946
+  dist_m: 5000
+  network_type: drive
+  # Free-flow speed defaults in km/h for Indian urban roads (assumption).
+  hwy_speeds:
+    motorway: 60
+    motorway_link: 40
+    trunk: 45
+    trunk_link: 35
+    primary: 35
+    primary_link: 30
+    secondary: 30
+    secondary_link: 25
+    tertiary: 25
+    tertiary_link: 20
+    residential: 20
+    living_street: 10
+    unclassified: 20
+    service: 15
+  fallback_speed_kph: 20
+  n_hospitals: 4
+  n_bases: 8        # one base per ambulance; OSM fire stations first, rest synthetic
+
+fleet:
+  n_ambulances: 8
+
+hospitals:
+  # Synthetic parameters (assumption). Listed in the order hospitals are selected:
+  # H1 is the selected hospital closest to the map centre (the "big central" one).
+  bays: [6, 4, 4, 3]
+  bay_time_mean_min: [45, 50, 50, 55]   # how long a patient occupies a bay
+  bay_time_sigma: 0.5                    # lognormal shape
+  background_per_hour: [4.0, 2.5, 2.5, 1.5]  # walk-ins and other ambulances
+  handover_min: 10                       # ambulance crew handover once a bay is free
+
+sim:
+  start_hour: 8          # shift starts at 08:00
+  shift_hours: 8
+  warmup_min: 30         # calls in the first 30 min are excluded from metrics
+  drain_hours: 3         # keep running after the shift so calls can finish
+  base_calls_per_hour: 3.0   # mean rate, scaled to our small fleet (assumption); shaped by NYC hourly pattern
+  hotspot_share: 0.0     # Stage 1: calls spread evenly over road nodes
+  scene_time_cap_min: 90
+  unserved_threshold_min: 30
+  coverage_threshold_min: 10
+  coverage_sample_min: 5
+  # True travel time = free-flow time x congestion(hour) x factor.
+  # travel_model "lognormal" (Stage 1): factor ~ lognormal(mean 1, travel_noise_sigma), our assumption.
+  # travel_model "learned"   (Stage 2+): factor from the NYC-trained XGBoost model + conformal residuals.
+  # run_stage1.py forces "lognormal"; run_stage2.py forces "learned".
+  travel_model: lognormal
+  travel_noise_sigma: 0.25
+  residual_scale: 1.0    # >1 makes the true world noisier than the model expects (S5 uses 1.5)
+  day_of_week: 2         # simulated shift is a Wednesday (0 = Monday), used by the learned model
+  display_date: "2026-10-14"   # a Wednesday; only used to show clock times on the dashboard
+
+# Congestion multiplier by hour of day for Bengaluru (assumption, not measured).
+congestion_by_hour: [1.0, 1.0, 1.0, 1.0, 1.0, 1.05, 1.15, 1.35, 1.6, 1.6, 1.45, 1.35,
+                     1.3, 1.3, 1.3, 1.35, 1.45, 1.6, 1.7, 1.6, 1.4, 1.25, 1.1, 1.05]
+
+# NYC severity codes (FDNY "segments") mapped to three levels.
+# Official (NYC 911 Reporting, Incident Type Definitions, nyc.gov/site/911reporting):
+#   segments 1-3 = life-threatening medical emergencies, segments 4-8 = non-life-threatening.
+# critical = the official life-threatening group. The split of 4-8 into urgent / non-urgent is our choice.
+severity_map:
+  critical: [1, 2, 3]
+  urgent: [4, 5]
+  non_urgent: [6, 7, 8, 9]
+
+seeds:
+  default_count: 5
+  first_seed: 1
+
+# RESQ-X decision engine (plan section 11). Freeze these before the final test runs;
+# tune only on seeds 101-105 (python run_stage3.py --tune).
+resqx:
+  N: 300                    # Monte Carlo futures per (ambulance, hospital) pair
+  K: 5                      # nearest free ambulances considered (also used for regret/oracle)
+  alpha: 0.9                # CVaR level: mean of the worst 10% of futures
+  beta: 1.0                 # risk weight; 0 = expected-time-only (P3). Chosen by --tune on seeds 101-105
+                            # (lowest average mean AND P95 handover: 111.3 / 204.1 min vs 113.9 / 208.4 at beta 0).
+                            # Differences between beta values are small. Plan's starting value was 0.5.
+  # Low-confidence flag ("dispatcher should check"). Tuned with: python run_stage3.py --tune-flags
+  # Chosen on seeds 101-105 (with beta 1.0): flags 25% of calls; flagged calls had 1.49x the regret
+  # of unflagged (12.3 vs 8.3 min). Weak signal: see results/tables/stage3_flag_tuning.csv.
+  close_call_pct: 5         # close call: runner-up score within 5% of the best
+  min_win_prob: 0.8         # uncertain: chosen pair beats the runner-up in fewer than 80% of futures
+  flag_rule: "and"          # "or": flag if either holds; "and": only if both hold

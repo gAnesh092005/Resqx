@@ -1,0 +1,121 @@
+variant,description,scenario,vs,metric,mean_diff,ci95,better_in_seeds,worse_in_seeds,seeds,wilcoxon_p,nearest_handover,resqx_handover
+base,assumptions as in config/base.yaml,S1_normal,P1_nearest,handover_mean,-7.427255957956018,6.159184764741522,9,1,10,0.00390625,81.14276512637217,73.71550916841616
+base,assumptions as in config/base.yaml,S1_normal,P1_nearest,handover_p95,-22.780677270185237,10.77135859766617,10,0,10,0.001953125,,
+base,assumptions as in config/base.yaml,S1_normal,P1_nearest,resp_mean,-2.1074917407954543,3.656784304147813,5,4,10,0.49609375,,
+base,assumptions as in config/base.yaml,S1_normal,P1_nearest,hosp_wait_mean,-6.492655784870957,3.5637064562672136,10,0,10,0.001953125,,
+base,assumptions as in config/base.yaml,S2_surge,P1_nearest,handover_mean,-20.927124479302968,13.016877327738673,9,1,10,0.005859375,116.63330707629996,95.70618259699698
+base,assumptions as in config/base.yaml,S2_surge,P1_nearest,handover_p95,-49.36484378945956,30.08081058279495,9,1,10,0.00390625,,
+base,assumptions as in config/base.yaml,S2_surge,P1_nearest,resp_mean,-11.880665256258428,10.680162468428401,8,2,10,0.013671875,,
+base,assumptions as in config/base.yaml,S2_surge,P1_nearest,hosp_wait_mean,-11.249585887992335,6.6390597508799,9,1,10,0.00390625,,
+base,assumptions as in config/base.yaml,S3_overload,P1_nearest,handover_mean,-3.0658599782959923,4.601716375390918,7,3,10,0.10546875,85.3872738226396,82.32141384434361
+base,assumptions as in config/base.yaml,S3_overload,P1_nearest,handover_p95,-11.331373094951063,13.86581288633226,7,3,10,0.130859375,,
+base,assumptions as in config/base.yaml,S3_overload,P1_nearest,resp_mean,0.33342739481589534,2.874563501380725,6,3,10,0.734375,,
+base,assumptions as in config/base.yaml,S3_overload,P1_nearest,hosp_wait_mean,-6.5868965790951055,2.949927091995681,10,0,10,0.001953125,,
+base,assumptions as in config/base.yaml,S4_shortage,P1_nearest,handover_mean,-7.5030333790586665,8.408286808324737,7,3,10,0.10546875,133.28131529896888,125.7782819199102
+base,assumptions as in config/base.yaml,S4_shortage,P1_nearest,handover_p95,-9.65808007818626,19.622278088723554,5,3,10,0.3828125,,
+base,assumptions as in config/base.yaml,S4_shortage,P1_nearest,resp_mean,-5.151635312753863,7.610485173787261,7,3,10,0.275390625,,
+base,assumptions as in config/base.yaml,S4_shortage,P1_nearest,hosp_wait_mean,-4.615336980862531,2.3276557273841596,10,0,10,0.001953125,,
+base,assumptions as in config/base.yaml,S5_combined,P1_nearest,handover_mean,-2.2596279459535764,14.01101839125972,7,3,10,0.431640625,214.51669607455764,212.2570681286041
+base,assumptions as in config/base.yaml,S5_combined,P1_nearest,handover_p95,-0.6144114993961068,15.979724438288942,4,4,10,0.9453125,,
+base,assumptions as in config/base.yaml,S5_combined,P1_nearest,resp_mean,-1.8886250315607114,14.490262674842517,6,4,10,0.4921875,,
+base,assumptions as in config/base.yaml,S5_combined,P1_nearest,hosp_wait_mean,-3.2278713682895677,1.96270856894315,9,1,10,0.005859375,,
+congestion_x0.7,Bengaluru congestion 30% lower than assumed (whole world),S1_normal,P1_nearest,handover_mean,-7.977963111376107,4.848142431304032,10,0,10,0.001953125,67.49206023340786,59.51409712203175
+congestion_x0.7,Bengaluru congestion 30% lower than assumed (whole world),S1_normal,P1_nearest,handover_p95,-29.111431021153628,19.06661494205886,10,0,10,0.001953125,,
+congestion_x0.7,Bengaluru congestion 30% lower than assumed (whole world),S1_normal,P1_nearest,resp_mean,-1.5583485740154466,2.8254355730989293,4,4,10,0.546875,,
+congestion_x0.7,Bengaluru congestion 30% lower than assumed (whole world),S1_normal,P1_nearest,hosp_wait_mean,-8.302723140166202,3.503265263192269,10,0,10,0.001953125,,
+congestion_x0.7,Bengaluru congestion 30% lower than assumed (whole world),S2_surge,P1_nearest,handover_mean,-26.75707251426016,13.058262943586566,9,1,10,0.00390625,98.29722163555735,71.5401491212972
+congestion_x0.7,Bengaluru congestion 30% lower than assumed (whole world),S2_surge,P1_nearest,handover_p95,-66.66133899222473,37.216455834513674,9,1,10,0.00390625,,
+congestion_x0.7,Bengaluru congestion 30% lower than assumed (whole world),S2_surge,P1_nearest,resp_mean,-12.825989000131637,10.391876937264282,8,2,10,0.02734375,,
+congestion_x0.7,Bengaluru congestion 30% lower than assumed (whole world),S2_surge,P1_nearest,hosp_wait_mean,-14.781926999070038,5.8855400712612695,10,0,10,0.001953125,,
+congestion_x0.7,Bengaluru congestion 30% lower than assumed (whole world),S3_overload,P1_nearest,handover_mean,-5.715670035353676,6.0153113870344965,7,3,10,0.083984375,72.71004319022376,66.99437315487009
+congestion_x0.7,Bengaluru congestion 30% lower than assumed (whole world),S3_overload,P1_nearest,handover_p95,-15.00055405442896,18.19091992161285,6,4,10,0.16015625,,
+congestion_x0.7,Bengaluru congestion 30% lower than assumed (whole world),S3_overload,P1_nearest,resp_mean,-2.370147597112325,4.17860591304856,6,4,10,0.4921875,,
+congestion_x0.7,Bengaluru congestion 30% lower than assumed (whole world),S3_overload,P1_nearest,hosp_wait_mean,-6.692303324796976,3.128235145923223,9,1,10,0.00390625,,
+congestion_x0.7,Bengaluru congestion 30% lower than assumed (whole world),S4_shortage,P1_nearest,handover_mean,-13.690042481746215,9.91378525922887,10,0,10,0.001953125,100.41033275072124,86.72029026897502
+congestion_x0.7,Bengaluru congestion 30% lower than assumed (whole world),S4_shortage,P1_nearest,handover_p95,-29.8251017246367,28.99955304666379,7,3,10,0.048828125,,
+congestion_x0.7,Bengaluru congestion 30% lower than assumed (whole world),S4_shortage,P1_nearest,resp_mean,-9.273716434193467,10.085856803815176,7,3,10,0.10546875,,
+congestion_x0.7,Bengaluru congestion 30% lower than assumed (whole world),S4_shortage,P1_nearest,hosp_wait_mean,-6.928243501151,2.7532133673247303,10,0,10,0.001953125,,
+congestion_x0.7,Bengaluru congestion 30% lower than assumed (whole world),S5_combined,P1_nearest,handover_mean,-0.9532980383221826,11.114977510278939,7,3,10,0.556640625,177.42572207656525,176.47242403824308
+congestion_x0.7,Bengaluru congestion 30% lower than assumed (whole world),S5_combined,P1_nearest,handover_p95,1.4661299783171415,24.751912148160926,5,3,10,0.84375,,
+congestion_x0.7,Bengaluru congestion 30% lower than assumed (whole world),S5_combined,P1_nearest,resp_mean,1.4023247655819062,11.182236292119633,6,4,10,0.921875,,
+congestion_x0.7,Bengaluru congestion 30% lower than assumed (whole world),S5_combined,P1_nearest,hosp_wait_mean,-6.135552513158852,3.164749012604422,10,0,10,0.001953125,,
+congestion_x1.3,Bengaluru congestion 30% higher than assumed (whole world),S1_normal,P1_nearest,handover_mean,-7.680617216660219,9.027715855498972,7,3,10,0.10546875,99.24073591104494,91.56011869438471
+congestion_x1.3,Bengaluru congestion 30% higher than assumed (whole world),S1_normal,P1_nearest,handover_p95,-15.91740745807777,36.20131164404331,7,3,10,0.322265625,,
+congestion_x1.3,Bengaluru congestion 30% higher than assumed (whole world),S1_normal,P1_nearest,resp_mean,-3.854117289975426,8.02793897291734,7,3,10,0.431640625,,
+congestion_x1.3,Bengaluru congestion 30% higher than assumed (whole world),S1_normal,P1_nearest,hosp_wait_mean,-6.262058831636712,2.97082937158597,10,0,10,0.001953125,,
+congestion_x1.3,Bengaluru congestion 30% higher than assumed (whole world),S2_surge,P1_nearest,handover_mean,-16.068639852903953,10.950077999532887,8,2,10,0.013671875,142.46085146983032,126.39221161692637
+congestion_x1.3,Bengaluru congestion 30% higher than assumed (whole world),S2_surge,P1_nearest,handover_p95,-31.03844886979861,31.986207294799307,8,2,10,0.048828125,,
+congestion_x1.3,Bengaluru congestion 30% higher than assumed (whole world),S2_surge,P1_nearest,resp_mean,-10.265101490505664,8.715487455432156,8,2,10,0.037109375,,
+congestion_x1.3,Bengaluru congestion 30% higher than assumed (whole world),S2_surge,P1_nearest,hosp_wait_mean,-8.821667763899168,5.47189987388612,10,0,10,0.001953125,,
+congestion_x1.3,Bengaluru congestion 30% higher than assumed (whole world),S3_overload,P1_nearest,handover_mean,-5.929468411335015,3.649839357497456,9,1,10,0.00390625,102.24291872115201,96.313450309817
+congestion_x1.3,Bengaluru congestion 30% higher than assumed (whole world),S3_overload,P1_nearest,handover_p95,-20.330397129519845,11.00658244014246,9,1,10,0.00390625,,
+congestion_x1.3,Bengaluru congestion 30% higher than assumed (whole world),S3_overload,P1_nearest,resp_mean,-2.847465659228045,3.0473912920957416,7,1,10,0.015625,,
+congestion_x1.3,Bengaluru congestion 30% higher than assumed (whole world),S3_overload,P1_nearest,hosp_wait_mean,-5.472873943015391,4.036759533804007,9,1,10,0.013671875,,
+congestion_x1.3,Bengaluru congestion 30% higher than assumed (whole world),S4_shortage,P1_nearest,handover_mean,-9.689395453676806,8.636169868167567,8,2,10,0.064453125,164.53889926717628,154.84950381349947
+congestion_x1.3,Bengaluru congestion 30% higher than assumed (whole world),S4_shortage,P1_nearest,handover_p95,-14.094043826691507,16.53371196461057,7,1,10,0.078125,,
+congestion_x1.3,Bengaluru congestion 30% higher than assumed (whole world),S4_shortage,P1_nearest,resp_mean,-8.37654221684195,9.523606364896699,8,2,10,0.083984375,,
+congestion_x1.3,Bengaluru congestion 30% higher than assumed (whole world),S4_shortage,P1_nearest,hosp_wait_mean,-5.123104527042272,2.170413209326737,10,0,10,0.001953125,,
+congestion_x1.3,Bengaluru congestion 30% higher than assumed (whole world),S5_combined,P1_nearest,handover_mean,0.690863201077164,7.800131585576601,6,4,10,1.0,234.8760448515318,235.56690805260897
+congestion_x1.3,Bengaluru congestion 30% higher than assumed (whole world),S5_combined,P1_nearest,handover_p95,-0.3129168878791518,8.081881492531389,4,2,10,0.84375,,
+congestion_x1.3,Bengaluru congestion 30% higher than assumed (whole world),S5_combined,P1_nearest,resp_mean,1.1293247886634261,8.935576059219033,6,4,10,0.921875,,
+congestion_x1.3,Bengaluru congestion 30% higher than assumed (whole world),S5_combined,P1_nearest,hosp_wait_mean,-2.67961420202682,1.486102464615128,10,0,10,0.001953125,,
+traffic_noise_x1.5,true travel times 1.5x noisier than the model believes,S1_normal,P1_nearest,handover_mean,-3.5636594686620158,5.321367893437808,7,3,10,0.193359375,92.42018762406636,88.85652815540433
+traffic_noise_x1.5,true travel times 1.5x noisier than the model believes,S1_normal,P1_nearest,handover_p95,-11.486319591971256,23.633944054731963,5,5,10,0.4921875,,
+traffic_noise_x1.5,true travel times 1.5x noisier than the model believes,S1_normal,P1_nearest,resp_mean,0.23052503785094877,5.91010169955761,5,4,10,0.91015625,,
+traffic_noise_x1.5,true travel times 1.5x noisier than the model believes,S1_normal,P1_nearest,hosp_wait_mean,-6.372738811022285,3.000945038982882,10,0,10,0.001953125,,
+traffic_noise_x1.5,true travel times 1.5x noisier than the model believes,S2_surge,P1_nearest,handover_mean,-12.194653017317098,10.927415089019092,7,3,10,0.064453125,136.69483316777936,124.50018015046228
+traffic_noise_x1.5,true travel times 1.5x noisier than the model believes,S2_surge,P1_nearest,handover_p95,-12.288423287163743,34.718422126806296,7,3,10,0.275390625,,
+traffic_noise_x1.5,true travel times 1.5x noisier than the model believes,S2_surge,P1_nearest,resp_mean,-6.507849511885095,7.886757855436128,7,3,10,0.130859375,,
+traffic_noise_x1.5,true travel times 1.5x noisier than the model believes,S2_surge,P1_nearest,hosp_wait_mean,-8.88515622169405,5.659218302509846,9,1,10,0.005859375,,
+traffic_noise_x1.5,true travel times 1.5x noisier than the model believes,S3_overload,P1_nearest,handover_mean,-1.7814483492034001,9.766465260217439,5,5,10,0.76953125,97.5215971538926,95.7401488046892
+traffic_noise_x1.5,true travel times 1.5x noisier than the model believes,S3_overload,P1_nearest,handover_p95,-0.24133533037183524,42.370254228891916,5,5,10,0.921875,,
+traffic_noise_x1.5,true travel times 1.5x noisier than the model believes,S3_overload,P1_nearest,resp_mean,-2.026025726687288,7.689635947892402,6,4,10,0.921875,,
+traffic_noise_x1.5,true travel times 1.5x noisier than the model believes,S3_overload,P1_nearest,hosp_wait_mean,-4.73760207691313,3.024826084782068,10,0,10,0.001953125,,
+traffic_noise_x1.5,true travel times 1.5x noisier than the model believes,S4_shortage,P1_nearest,handover_mean,-11.915927485080937,8.37545971365804,9,1,10,0.013671875,160.51246652435788,148.59653903927693
+traffic_noise_x1.5,true travel times 1.5x noisier than the model believes,S4_shortage,P1_nearest,handover_p95,-21.668412619680772,23.299930210773038,7,2,10,0.07421875,,
+traffic_noise_x1.5,true travel times 1.5x noisier than the model believes,S4_shortage,P1_nearest,resp_mean,-10.871639101999998,7.374273091273832,9,1,10,0.013671875,,
+traffic_noise_x1.5,true travel times 1.5x noisier than the model believes,S4_shortage,P1_nearest,hosp_wait_mean,-5.280079435141991,3.042280849280139,10,0,10,0.001953125,,
+traffic_noise_x1.5,true travel times 1.5x noisier than the model believes,S5_combined,P1_nearest,handover_mean,-3.0216913179388625,17.31144470296562,6,4,10,0.921875,249.83752132691626,246.8158300089774
+traffic_noise_x1.5,true travel times 1.5x noisier than the model believes,S5_combined,P1_nearest,handover_p95,-2.7812895047036306,15.675514818308475,4,4,10,0.9453125,,
+traffic_noise_x1.5,true travel times 1.5x noisier than the model believes,S5_combined,P1_nearest,resp_mean,-1.6192783909126391,16.94356143960602,4,6,10,0.845703125,,
+traffic_noise_x1.5,true travel times 1.5x noisier than the model believes,S5_combined,P1_nearest,hosp_wait_mean,-3.697912789169692,1.8430937156517235,9,1,10,0.00390625,,
+walkins_x1.3_unknown,hospital walk-ins 30% higher than RESQ-X believes,S1_normal,P1_nearest,handover_mean,-9.631881130871744,7.567708764757894,8,2,10,0.02734375,94.63033456603881,84.99845343516706
+walkins_x1.3_unknown,hospital walk-ins 30% higher than RESQ-X believes,S1_normal,P1_nearest,handover_p95,-25.17483548426411,27.015613946474172,7,3,10,0.064453125,,
+walkins_x1.3_unknown,hospital walk-ins 30% higher than RESQ-X believes,S1_normal,P1_nearest,resp_mean,-2.090742872843275,3.6041977132582823,7,3,10,0.193359375,,
+walkins_x1.3_unknown,hospital walk-ins 30% higher than RESQ-X believes,S1_normal,P1_nearest,hosp_wait_mean,-9.297380943630225,5.193978648615901,9,1,10,0.005859375,,
+walkins_x1.3_unknown,hospital walk-ins 30% higher than RESQ-X believes,S2_surge,P1_nearest,handover_mean,-27.252707370141003,12.183650834158271,10,0,10,0.001953125,132.13211961086216,104.87941224072115
+walkins_x1.3_unknown,hospital walk-ins 30% higher than RESQ-X believes,S2_surge,P1_nearest,handover_p95,-53.299035940431054,32.81527417986406,8,1,10,0.0078125,,
+walkins_x1.3_unknown,hospital walk-ins 30% higher than RESQ-X believes,S2_surge,P1_nearest,resp_mean,-14.70492346041922,7.134117591789714,9,1,10,0.00390625,,
+walkins_x1.3_unknown,hospital walk-ins 30% higher than RESQ-X believes,S2_surge,P1_nearest,hosp_wait_mean,-14.964158975679942,7.810390861537788,9,1,10,0.00390625,,
+walkins_x1.3_unknown,hospital walk-ins 30% higher than RESQ-X believes,S3_overload,P1_nearest,handover_mean,-14.852423873827638,7.638865729236306,9,1,10,0.00390625,113.18406481078969,98.33164093696205
+walkins_x1.3_unknown,hospital walk-ins 30% higher than RESQ-X believes,S3_overload,P1_nearest,handover_p95,-33.70390480394044,22.263690106969307,10,0,10,0.001953125,,
+walkins_x1.3_unknown,hospital walk-ins 30% higher than RESQ-X believes,S3_overload,P1_nearest,resp_mean,-4.330168051482889,3.6076383187581196,8,2,10,0.048828125,,
+walkins_x1.3_unknown,hospital walk-ins 30% higher than RESQ-X believes,S3_overload,P1_nearest,hosp_wait_mean,-14.180468740752925,6.638890747440875,9,1,10,0.00390625,,
+walkins_x1.3_unknown,hospital walk-ins 30% higher than RESQ-X believes,S4_shortage,P1_nearest,handover_mean,-17.970553970045877,11.014632851244423,8,2,10,0.01953125,148.73865324218588,130.76809927213998
+walkins_x1.3_unknown,hospital walk-ins 30% higher than RESQ-X believes,S4_shortage,P1_nearest,handover_p95,-40.850235873045925,26.131378407724736,9,1,10,0.009765625,,
+walkins_x1.3_unknown,hospital walk-ins 30% higher than RESQ-X believes,S4_shortage,P1_nearest,resp_mean,-15.025207165001675,9.516293508873833,8,2,10,0.01953125,,
+walkins_x1.3_unknown,hospital walk-ins 30% higher than RESQ-X believes,S4_shortage,P1_nearest,hosp_wait_mean,-8.66454944254689,5.150851006475468,10,0,10,0.001953125,,
+walkins_x1.3_unknown,hospital walk-ins 30% higher than RESQ-X believes,S5_combined,P1_nearest,handover_mean,-19.32375424816749,13.571154668268564,9,1,10,0.009765625,236.50219394383694,217.17843969566948
+walkins_x1.3_unknown,hospital walk-ins 30% higher than RESQ-X believes,S5_combined,P1_nearest,handover_p95,-18.72896275599054,23.2837499876156,6,0,10,0.03125,,
+walkins_x1.3_unknown,hospital walk-ins 30% higher than RESQ-X believes,S5_combined,P1_nearest,resp_mean,-14.272484229685915,13.852833455482912,7,3,10,0.083984375,,
+walkins_x1.3_unknown,hospital walk-ins 30% higher than RESQ-X believes,S5_combined,P1_nearest,hosp_wait_mean,-15.159289900911995,6.70038988717304,10,0,10,0.001953125,,
+walkins_x0.7_unknown,hospital walk-ins 30% lower than RESQ-X believes,S1_normal,P1_nearest,handover_mean,-11.08668003081956,21.052996574745965,8,2,10,0.064453125,80.21576712212091,69.12908709130133
+walkins_x0.7_unknown,hospital walk-ins 30% lower than RESQ-X believes,S1_normal,P1_nearest,handover_p95,-22.67872282154289,40.427904487140935,7,3,10,0.16015625,,
+walkins_x0.7_unknown,hospital walk-ins 30% lower than RESQ-X believes,S1_normal,P1_nearest,resp_mean,-8.120307550475115,16.31541747340771,7,3,10,0.130859375,,
+walkins_x0.7_unknown,hospital walk-ins 30% lower than RESQ-X believes,S1_normal,P1_nearest,hosp_wait_mean,-5.233934148823742,6.900637283051092,10,0,10,0.001953125,,
+walkins_x0.7_unknown,hospital walk-ins 30% lower than RESQ-X believes,S2_surge,P1_nearest,handover_mean,-16.32624254476649,13.681414886900628,8,2,10,0.009765625,109.50023223826955,93.17398969350305
+walkins_x0.7_unknown,hospital walk-ins 30% lower than RESQ-X believes,S2_surge,P1_nearest,handover_p95,-42.055758887179685,38.07579317980416,9,1,10,0.013671875,,
+walkins_x0.7_unknown,hospital walk-ins 30% lower than RESQ-X believes,S2_surge,P1_nearest,resp_mean,-7.225919048679813,6.609353652401976,7,3,10,0.064453125,,
+walkins_x0.7_unknown,hospital walk-ins 30% lower than RESQ-X believes,S2_surge,P1_nearest,hosp_wait_mean,-10.594142967267306,9.612680670021872,10,0,10,0.001953125,,
+walkins_x0.7_unknown,hospital walk-ins 30% lower than RESQ-X believes,S3_overload,P1_nearest,handover_mean,-7.346915815478726,16.95504374993624,5,5,10,0.625,80.9055588150734,73.55864299959467
+walkins_x0.7_unknown,hospital walk-ins 30% lower than RESQ-X believes,S3_overload,P1_nearest,handover_p95,-15.71070366690989,41.714835168049134,4,5,10,0.91015625,,
+walkins_x0.7_unknown,hospital walk-ins 30% lower than RESQ-X believes,S3_overload,P1_nearest,resp_mean,-6.087745327127693,13.783440507957762,3,4,10,0.6875,,
+walkins_x0.7_unknown,hospital walk-ins 30% lower than RESQ-X believes,S3_overload,P1_nearest,hosp_wait_mean,-4.214550650706224,5.23549171908905,10,0,10,0.001953125,,
+walkins_x0.7_unknown,hospital walk-ins 30% lower than RESQ-X believes,S4_shortage,P1_nearest,handover_mean,-10.981122589604304,19.605114366024083,6,4,10,0.275390625,129.47981246185876,118.49868987225446
+walkins_x0.7_unknown,hospital walk-ins 30% lower than RESQ-X believes,S4_shortage,P1_nearest,handover_p95,-16.084757594376956,21.771170853022124,6,3,10,0.25,,
+walkins_x0.7_unknown,hospital walk-ins 30% lower than RESQ-X believes,S4_shortage,P1_nearest,resp_mean,-9.746487300131847,19.070213166558403,6,3,10,0.359375,,
+walkins_x0.7_unknown,hospital walk-ins 30% lower than RESQ-X believes,S4_shortage,P1_nearest,hosp_wait_mean,-3.810108932183894,4.079995522057137,10,0,10,0.001953125,,
+walkins_x0.7_unknown,hospital walk-ins 30% lower than RESQ-X believes,S5_combined,P1_nearest,handover_mean,-14.718690042920064,14.438097426495053,8,2,10,0.064453125,210.49168709545376,195.77299705253367
+walkins_x0.7_unknown,hospital walk-ins 30% lower than RESQ-X believes,S5_combined,P1_nearest,handover_p95,-24.45322629746328,24.791074067496666,7,2,10,0.0546875,,
+walkins_x0.7_unknown,hospital walk-ins 30% lower than RESQ-X believes,S5_combined,P1_nearest,resp_mean,-14.291460572976954,14.512597636117128,8,2,10,0.064453125,,
+walkins_x0.7_unknown,hospital walk-ins 30% lower than RESQ-X believes,S5_combined,P1_nearest,hosp_wait_mean,-2.8439143486372025,1.8722766256057009,10,0,10,0.001953125,,

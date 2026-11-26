@@ -1,0 +1,8 @@
+* text=auto
+# Data and model files: store byte-for-byte (no line-ending conversion)
+*.graphml -text
+*.parquet binary
+*.npz binary
+*.png binary
+models/*.json -text
+data/processed/*.json -text

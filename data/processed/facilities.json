@@ -1,0 +1,103 @@
+{
+  "hospitals": [
+    {
+      "name": "St Marthas Hospital",
+      "lat": 12.970922,
+      "lon": 77.58585,
+      "node": 9784343331,
+      "synthetic_location": false,
+      "id": "H1"
+    },
+    {
+      "name": "Sanjay Gandhi Accident and Trauma Hospital",
+      "lat": 12.935356,
+      "lon": 77.593775,
+      "node": 1448634321,
+      "synthetic_location": false,
+      "id": "H2"
+    },
+    {
+      "name": "Suguna Hospital",
+      "lat": 12.98818,
+      "lon": 77.560075,
+      "node": 1521157988,
+      "synthetic_location": false,
+      "id": "H3"
+    },
+    {
+      "name": "Hosmat Hospital",
+      "lat": 12.969112,
+      "lon": 77.613309,
+      "node": 9870882717,
+      "synthetic_location": false,
+      "id": "H4"
+    }
+  ],
+  "bases": [
+    {
+      "name": "Bengaluru Secretariat Fire Station",
+      "lat": 12.977764,
+      "lon": 77.588805,
+      "node": 10038561218,
+      "synthetic_location": false,
+      "id": "B1"
+    },
+    {
+      "name": "Bengaluru North Fire Station",
+      "lat": 12.962565,
+      "lon": 77.563436,
+      "node": 14002452862,
+      "synthetic_location": false,
+      "id": "B2"
+    },
+    {
+      "name": "Office of the Chief Fire Officer",
+      "lat": 12.972704,
+      "lon": 77.610273,
+      "node": 1274338608,
+      "synthetic_location": false,
+      "id": "B3"
+    },
+    {
+      "name": "Synthetic base 4",
+      "lat": 12.938974,
+      "lon": 77.600482,
+      "node": 2227864870,
+      "synthetic_location": true,
+      "id": "B4"
+    },
+    {
+      "name": "Synthetic base 5",
+      "lat": 13.001367,
+      "lon": 77.60942,
+      "node": 10020593070,
+      "synthetic_location": true,
+      "id": "B5"
+    },
+    {
+      "name": "Synthetic base 6",
+      "lat": 13.002383,
+      "lon": 77.58089,
+      "node": 461754733,
+      "synthetic_location": true,
+      "id": "B6"
+    },
+    {
+      "name": "Synthetic base 7",
+      "lat": 12.951384,
+      "lon": 77.621333,
+      "node": 3740962145,
+      "synthetic_location": true,
+      "id": "B7"
+    },
+    {
+      "name": "Synthetic base 8",
+      "lat": 12.944144,
+      "lon": 77.577557,
+      "node": 1559292371,
+      "synthetic_location": true,
+      "id": "B8"
+    }
+  ],
+  "note": "Hospital locations from OSM; capacity and load are synthetic. Bases marked synthetic_location=true are placed by our code."
+}

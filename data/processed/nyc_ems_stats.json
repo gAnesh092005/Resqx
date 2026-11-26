@@ -1,0 +1,100 @@
+{
+  "source": "NYC EMS Incident Dispatch Data (76xm-jjuj)",
+  "period": [
+    "2026-07-01 00:00:24",
+    "2026-09-30 23:59:50"
+  ],
+  "cleaning_log": [
+    {
+      "step": "raw rows",
+      "rows": 411613
+    },
+    {
+      "step": "after removing duplicate incident_id",
+      "rows": 411613
+    },
+    {
+      "step": "valid incident response flag = Y",
+      "rows": 369869
+    },
+    {
+      "step": "travel time present and > 0",
+      "rows": 364340
+    },
+    {
+      "step": "travel time in [30, 3600] s",
+      "rows": 357321
+    }
+  ],
+  "travel_time_min": {
+    "mean": 10.82,
+    "median": 8.88,
+    "p90": 19.22,
+    "p95": 24.98
+  },
+  "calls_per_day": 3883.9,
+  "hourly_shape": {
+    "0": 0.9012,
+    "1": 0.7869,
+    "2": 0.6762,
+    "3": 0.5884,
+    "4": 0.5545,
+    "5": 0.5308,
+    "6": 0.5834,
+    "7": 0.7125,
+    "8": 0.9026,
+    "9": 1.1062,
+    "10": 1.2163,
+    "11": 1.2539,
+    "12": 1.2599,
+    "13": 1.2551,
+    "14": 1.2557,
+    "15": 1.2371,
+    "16": 1.2158,
+    "17": 1.1696,
+    "18": 1.1825,
+    "19": 1.197,
+    "20": 1.2018,
+    "21": 1.1578,
+    "22": 1.0724,
+    "23": 0.9821
+  },
+  "severity_code_share": {
+    "1": 0.015,
+    "2": 0.2395,
+    "3": 0.1601,
+    "4": 0.1434,
+    "5": 0.2419,
+    "6": 0.1241,
+    "7": 0.0742,
+    "8": 0.0017
+  },
+  "severity_level_share": {
+    "critical": 0.4147,
+    "urgent": 0.3854,
+    "non_urgent": 0.1999
+  },
+  "scene_time_by_level": {
+    "critical": {
+      "n": 100662,
+      "median_min": 23.38,
+      "log_mean": 3.1118,
+      "log_std": 0.5147
+    },
+    "non_urgent": {
+      "n": 42770,
+      "median_min": 22.03,
+      "log_mean": 3.049,
+      "log_std": 0.5807
+    },
+    "urgent": {
+      "n": 74596,
+      "median_min": 20.93,
+      "log_mean": 3.0084,
+      "log_std": 0.568
+    }
+  },
+  "transport_min_median": 12.9,
+  "hosp_arrival_to_close_min_median": 42.78,
+  "note": "hosp_arrival_to_close includes handover, cleaning and paperwork; upper-bound proxy only."
+}
