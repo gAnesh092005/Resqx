@@ -135,6 +135,9 @@ The dashboard works offline: the map is drawn from the cached road graph, not fr
 Python (pandas, NumPy, SciPy, scikit-learn, XGBoost, OSMnx, NetworkX, GeoPandas, SimPy), FastAPI, Next.js 16,
 React 19, TypeScript, deck.gl.
 
+## Command
+powershell -ExecutionPolicy Bypass -File .\start_demo.ps1
+
 ## Author
 
 Ganesh P V
